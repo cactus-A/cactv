@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="same-origin">
+    <title>CACTV 播放器</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="image/cactv-logo.svg">
+    <link rel="apple-touch-icon" href="image/cactv-logo.svg">
+    <link rel="manifest" href="manifest.json">
+
+    <script src="libs/tailwindcss.min.js"></script>
+    <script src="js/version-check.js"></script>
+    <link rel="stylesheet" href="css/netflix-theme.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/player.css">
+    
+    <meta http-equiv="Cache-Control" content="no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body class="netflix-bg">
+    <!-- 顶部导航栏 -->
+    <header class="player-header-fixed netflix-nav p-4 flex items-center border-b border-gray-700 gap-2">
+        <div class="flex items-center min-w-0">
+            <button id="homeButton" type="button" class="flex items-center min-w-0 cursor-pointer home-button netflix-btn-secondary px-3 py-2 rounded-lg">
+                <svg class="w-6 h-6 mr-2 text-red-600" viewBox="0 0 120 120" fill="currentColor">
+                    <rect width="120" height="120" rx="20" fill="#141414"/>
+                    <path d="M30 40C30 35.5817 33.5817 32 38 32H50C54.4183 32 58 35.5817 58 40V80C58 84.4183 54.4183 88 50 88H38C33.5817 88 30 84.4183 30 80V40Z" fill="#E50914"/>
+                    <path d="M40 50L70 35V85L40 70V50Z" fill="#E50914"/>
+                    <circle cx="85" cy="45" r="8" fill="#E50914"/>
+                    <circle cx="85" cy="65" r="6" fill="#E50914"/>
+                    <circle cx="85" cy="80" r="4" fill="#E50914"/>
+                </svg>
+                <h1 class="text-lg font-bold text-red-600">CACTV</h1>
+            </button>
+        </div>
+        
+        <div class="flex-1 min-w-0 mx-4">
+            <div id="videoTitle" class="netflix-text text-sm truncate custom-title-scroll">
+                正在加载视频...
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-2">
+            <button id="lockToggle" class="netflix-btn-secondary p-2 rounded-lg" title="锁定/解锁控制">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+            </button>
+            <button id="settingsBtn" class="netflix-btn-secondary p-2 rounded-lg" title="设置">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- 播放器容器 -->
+    <div id="playerContainer" class="player-container">
+        <!-- 播放器将在这里初始化 -->
+        <div id="dplayer" class="w-full h-full"></div>
+        
+        <!-- 加载状态 -->
+        <div id="loadingOverlay" class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 z-10">
+            <div class="text-center">
+                <div class="netflix-spinner mx-auto mb-4"></div>
+                <p class="netflix-text">正在加载视频...</p>
+                <p id="loadingStatus" class="netflix-text text-sm text-gray-400 mt-2">准备播放器...</p>
+            </div>
+        </div>
+        
+        <!-- 错误状态 -->
+        <div id="errorOverlay" class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-75 z-10 hidden">
+            <div class="text-center max-w-md mx-auto p-6">
+                <svg class="w-16 h-16 text-red-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                </svg>
+                <h3 class="netflix-subtitle mb-4">播放出错</h3>
+                <p id="errorMessage" class="netflix-text mb-6">视频加载失败，请稍后重试</p>
+                <div class="space-y-3">
+                    <button id="retryBtn" class="netflix-btn w-full">重试播放</button>
+                    <button onclick="window.history.back()" class="netflix-btn-secondary w-full">返回上页</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 快捷键提示 -->
+        <div id="shortcutHint" class="shortcut-hint absolute bottom-4 right-4 netflix-card p-3 text-sm opacity-0 transition-opacity duration-300">
+            <div class="space-y-1">
+                <div>空格: 播放/暂停</div>
+                <div>←/→: 快退/快进</div>
+                <div>↑/↓: 音量调节</div>
+                <div>F: 全屏切换</div>
+                <div>M: 静音切换</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置面板 -->
+    <div id="settingsPanel" class="fixed right-0 top-0 h-full w-80 bg-gray-900 border-l border-gray-700 p-6 z-50 transform translate-x-full transition-transform duration-300">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="netflix-subtitle">播放器设置</h3>
+            <button onclick="toggleSettingsPanel()" class="netflix-btn-secondary p-2 rounded">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="settingsContent" class="space-y-6">
+            <!-- 设置内容将通过JavaScript动态加载 -->
+        </div>
+    </div>
+
+    <!-- 视频信息面板 -->
+    <div id="infoPanel" class="fixed left-0 top-0 h-full w-80 bg-gray-900 border-r border-gray-700 p-6 z-50 transform -translate-x-full transition-transform duration-300">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="netflix-subtitle">视频信息</h3>
+            <button onclick="toggleInfoPanel()" class="netflix-btn-secondary p-2 rounded">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="infoContent" class="space-y-4">
+            <!-- 视频信息将通过JavaScript动态加载 -->
+        </div>
+    </div>
+
+    <!-- 遮罩层 -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden" onclick="closePanels()"></div>
+
+    <!-- 恢复播放位置提示 -->
+    <div id="positionRestoreHint" class="position-restore-hint">
+        <span id="restoreMessage"></span>
+        <div class="mt-2 space-x-2">
+            <button id="restoreYes" class="netflix-btn text-sm px-3 py-1">继续播放</button>
+            <button id="restoreNo" class="netflix-btn-secondary text-sm px-3 py-1">从头开始</button>
+        </div>
+    </div>
+
+    <!-- 页脚信息 -->
+    <footer class="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-700 p-4 z-30 hidden" id="playerFooter">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm">
+                <div class="mb-2 md:mb-0">
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-red-600" viewBox="0 0 120 120" fill="currentColor">
+                            <rect width="120" height="120" rx="20" fill="#141414"/>
+                            <path d="M30 40C30 35.5817 33.5817 32 38 32H50C54.4183 32 58 35.5817 58 40V80C58 84.4183 54.4183 88 50 88H38C33.5817 88 30 84.4183 30 80V40Z" fill="#E50914"/>
+                            <path d="M40 50L70 35V85L40 70V50Z" fill="#E50914"/>
+                            <circle cx="85" cy="45" r="8" fill="#E50914"/>
+                            <circle cx="85" cy="65" r="6" fill="#E50914"/>
+                            <circle cx="85" cy="80" r="4" fill="#E50914"/>
+                        </svg>
+                        <span class="text-red-600 font-bold">CACTV</span>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-gray-400">
+                        免责声明：本站仅为视频搜索工具，不存储、上传或分发任何视频内容。
+                    </p>
+                    <div class="mt-1 space-x-4">
+                        <a href="/" class="text-gray-400 hover:text-white transition-colors">首页</a>
+                        <a href="about.html" class="text-gray-400 hover:text-white transition-colors">关于我们</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="libs/artplayer.min.js"></script>
+    <script src="libs/hls.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/version-check.js"></script>
+</body>
+</html>

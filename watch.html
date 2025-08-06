@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="3; url=player.html">
+    <title>正在跳转到播放器 - CACTV</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="image/cactv-logo.svg">
+    <link rel="stylesheet" href="css/netflix-theme.css">
+    <script src="js/watch.js"></script>
+</head>
+<body class="netflix-bg">
+    <div class="min-h-screen flex items-center justify-center p-6">
+        <div class="netflix-card max-w-md w-full text-center p-8">
+            <!-- CACTV Logo -->
+            <div class="flex items-center justify-center mb-8">
+                <svg class="w-16 h-16 text-red-600 mr-3" viewBox="0 0 120 120" fill="currentColor">
+                    <rect width="120" height="120" rx="20" fill="#141414"/>
+                    <path d="M30 40C30 35.5817 33.5817 32 38 32H50C54.4183 32 58 35.5817 58 40V80C58 84.4183 54.4183 88 50 88H38C33.5817 88 30 84.4183 30 80V40Z" fill="#E50914"/>
+                    <path d="M40 50L70 35V85L40 70V50Z" fill="#E50914"/>
+                    <circle cx="85" cy="45" r="8" fill="#E50914"/>
+                    <circle cx="85" cy="65" r="6" fill="#E50914"/>
+                    <circle cx="85" cy="80" r="4" fill="#E50914"/>
+                </svg>
+                <h1 class="netflix-title text-3xl text-red-600">CACTV</h1>
+            </div>
+            
+            <!-- 加载动画 -->
+            <div class="netflix-spinner mx-auto mb-6"></div>
+            
+            <!-- 状态信息 -->
+            <div class="space-y-4">
+                <h2 class="netflix-subtitle text-xl">正在加载播放器...</h2>
+                <p id="redirect-status" class="netflix-text">准备视频数据中，请稍候...</p>
+                
+                <!-- 手动跳转链接 -->
+                <div class="mt-8 pt-6 border-t border-gray-700">
+                    <p class="netflix-text text-sm mb-4">如果页面没有自动跳转，请点击下方按钮</p>
+                    <a href="player.html" id="manual-redirect" class="netflix-btn">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h1m4 0h1m6-10V7a3 3 0 11-6 0V4h6zM4 20h16"></path>
+                        </svg>
+                        进入播放器
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

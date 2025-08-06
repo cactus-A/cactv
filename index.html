@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CACTV - 专业在线视频搜索与观看平台</title>
+    <meta name="description" content="CACTV是一个专业的在线视频搜索平台，提供高质量的视频搜索和播放服务，致力于为用户带来最佳观影体验。">
+    <meta name="keywords" content="在线视频,视频搜索,电影,电视剧,CACTV">
+    <meta name="author" content="CACTV Team">
+
+    <!-- Favicon -->
+    <link rel="icon" href="image/cactv-logo.svg">
+    <link rel="apple-touch-icon" href="image/cactv-logo.svg">
+    <link rel="manifest" href="manifest.json">
+    
+    <script src="libs/tailwindcss.min.js"></script>
+    <link rel="stylesheet" href="css/netflix-theme.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body class="netflix-bg text-white">
+    <!-- 顶部导航栏 -->
+    <nav class="netflix-nav">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <!-- Logo区域 -->
+            <div class="flex items-center space-x-3">
+                <svg class="w-10 h-10 text-red-600" viewBox="0 0 120 120" fill="currentColor">
+                    <rect width="120" height="120" rx="20" fill="#141414"/>
+                    <path d="M30 40C30 35.5817 33.5817 32 38 32H50C54.4183 32 58 35.5817 58 40V80C58 84.4183 54.4183 88 50 88H38C33.5817 88 30 84.4183 30 80V40Z" fill="#E50914"/>
+                    <path d="M40 50L70 35V85L40 70V50Z" fill="#E50914"/>
+                    <circle cx="85" cy="45" r="8" fill="#E50914"/>
+                    <circle cx="85" cy="65" r="6" fill="#E50914"/>
+                    <circle cx="85" cy="80" r="4" fill="#E50914"/>
+                </svg>
+                <h1 class="text-2xl font-bold text-red-600">CACTV</h1>
+            </div>
+            
+            <!-- 右侧按钮 -->
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleHistory(event)" class="netflix-btn-secondary px-3 py-2 rounded-lg transition-colors" aria-label="观看历史">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </button>
+                <button onclick="toggleSettings(event)" class="netflix-btn-secondary px-3 py-2 rounded-lg transition-colors" aria-label="设置">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="container mx-auto px-6 py-12">
+        <!-- 英雄区域 -->
+        <section class="text-center mb-16">
+            <h2 class="netflix-title mb-6">发现精彩视频内容</h2>
+            <p class="netflix-text text-xl mb-12 max-w-2xl mx-auto">
+                CACTV为您提供专业的视频搜索服务，轻松找到您想要观看的内容
+            </p>
+            
+            <!-- 搜索区域 -->
+            <div class="max-w-4xl mx-auto">
+                <div class="netflix-card p-8">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                class="netflix-input text-lg py-4"
+                                placeholder="输入电影、电视剧或视频名称..."
+                                autocomplete="off"
+                            >
+                        </div>
+                        <button 
+                            onclick="performSearch()" 
+                            class="netflix-btn text-lg py-4 px-8 whitespace-nowrap"
+                        >
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                            搜索视频
+                        </button>
+                    </div>
+                    
+                    <!-- 搜索历史 -->
+                    <div id="searchHistory" class="mt-6 hidden">
+                        <h3 class="netflix-subtitle text-lg mb-4">最近搜索</h3>
+                        <div id="historyList" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 搜索结果区域 -->
+        <section id="searchResults" class="hidden">
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="netflix-subtitle">搜索结果</h3>
+                <div class="flex items-center space-x-4">
+                    <span id="resultCount" class="netflix-text"></span>
+                    <button id="clearResults" onclick="clearSearchResults()" class="netflix-btn-secondary px-4 py-2 rounded">
+                        清除结果
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 加载状态 -->
+            <div id="loadingIndicator" class="text-center py-12 hidden">
+                <div class="netflix-spinner mx-auto mb-4"></div>
+                <p class="netflix-text">正在搜索视频内容...</p>
+            </div>
+            
+            <!-- 结果网格 -->
+            <div id="resultsGrid" class="netflix-grid"></div>
+            
+            <!-- 加载更多 -->
+            <div id="loadMoreContainer" class="text-center mt-12 hidden">
+                <button id="loadMoreBtn" onclick="loadMoreResults()" class="netflix-btn-secondary px-8 py-3">
+                    加载更多结果
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 历史记录侧边栏 -->
+    <div id="historyPanel" class="fixed left-0 top-0 h-full w-80 bg-gray-900 border-r border-gray-700 p-6 z-50 transform -translate-x-full transition-transform duration-300">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="netflix-subtitle">观看历史</h3>
+            <button onclick="toggleHistory()" class="netflix-btn-secondary p-2 rounded">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="historyContent" class="space-y-4">
+            <p class="netflix-text">暂无观看历史</p>
+        </div>
+    </div>
+
+    <!-- 设置面板 -->
+    <div id="settingsPanel" class="fixed right-0 top-0 h-full w-80 bg-gray-900 border-l border-gray-700 p-6 z-50 transform translate-x-full transition-transform duration-300">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="netflix-subtitle">设置</h3>
+            <button onclick="toggleSettings()" class="netflix-btn-secondary p-2 rounded">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="settingsContent" class="space-y-6">
+            <!-- 设置内容将通过JavaScript动态加载 -->
+        </div>
+    </div>
+
+    <!-- 遮罩层 -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden" onclick="closePanels()"></div>
+
+    <!-- 页脚 -->
+    <footer class="border-t border-gray-700 bg-gray-900 py-8 mt-16">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center justify-center md:justify-start mb-2">
+                        <svg class="w-6 h-6 mr-2 text-red-600" viewBox="0 0 120 120" fill="currentColor">
+                            <rect width="120" height="120" rx="20" fill="#141414"/>
+                            <path d="M30 40C30 35.5817 33.5817 32 38 32H50C54.4183 32 58 35.5817 58 40V80C58 84.4183 54.4183 88 50 88H38C33.5817 88 30 84.4183 30 80V40Z" fill="#E50914"/>
+                            <path d="M40 50L70 35V85L40 70V50Z" fill="#E50914"/>
+                            <circle cx="85" cy="45" r="8" fill="#E50914"/>
+                            <circle cx="85" cy="65" r="6" fill="#E50914"/>
+                            <circle cx="85" cy="80" r="4" fill="#E50914"/>
+                        </svg>
+                        <span class="text-red-600 font-bold text-lg">CACTV</span>
+                    </div>
+                    <p class="text-gray-400 text-sm text-center md:text-left">© 2025 CACTV - 专业视频搜索平台</p>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400 text-sm max-w-md mb-2">
+                        免责声明：本站仅为视频搜索工具，不存储、上传或分发任何视频内容。
+                        所有视频均来自第三方API接口。
+                    </p>
+                    <div class="flex justify-center md:justify-end space-x-4">
+                        <a href="/" class="text-gray-400 hover:text-white text-sm transition-colors">首页</a>
+                        <a href="about.html" class="text-gray-400 hover:text-white text-sm transition-colors">关于我们</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/index-page.js"></script>
+    <script src="js/version-check.js"></script>
+    <script src="js/pwa-register.js"></script>
+</body>
+</html>

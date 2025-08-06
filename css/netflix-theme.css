@@ -1,0 +1,248 @@
+/* CACTV Netflix风格主题 */
+
+:root {
+    /* Netflix风格配色 */
+    --netflix-black: #141414;
+    --netflix-dark-gray: #181818;
+    --netflix-gray: #2f2f2f;
+    --netflix-light-gray: #b3b3b3;
+    --netflix-white: #ffffff;
+    --netflix-red: #e50914;
+    --netflix-red-hover: #f40612;
+    --netflix-red-dark: #b20710;
+    
+    /* 背景渐变 */
+    --bg-primary: #141414;
+    --bg-secondary: #181818;
+    --bg-tertiary: #2f2f2f;
+    
+    /* 文本颜色 */
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --text-muted: #808080;
+    
+    /* 边框和分割线 */
+    --border-color: #333333;
+    --border-light: #404040;
+    
+    /* 卡片和容器 */
+    --card-bg: #181818;
+    --card-hover-bg: #2f2f2f;
+    --modal-bg: rgba(0, 0, 0, 0.8);
+    
+    /* 阴影 */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* 全局样式重置 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Netflix风格页面背景 */
+.netflix-bg {
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    min-height: 100vh;
+}
+
+/* Netflix风格按钮 */
+.netflix-btn {
+    background-color: var(--netflix-red);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 4px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.netflix-btn:hover {
+    background-color: var(--netflix-red-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.netflix-btn:active {
+    transform: translateY(0);
+}
+
+.netflix-btn-secondary {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.netflix-btn-secondary:hover {
+    background-color: var(--border-light);
+    border-color: var(--text-secondary);
+}
+
+/* Netflix风格卡片 */
+.netflix-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.netflix-card:hover {
+    background-color: var(--card-hover-bg);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+/* Netflix风格输入框 */
+.netflix-input {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-primary);
+    padding: 12px 16px;
+    font-size: 16px;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.netflix-input:focus {
+    outline: none;
+    border-color: var(--netflix-red);
+    box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.2);
+}
+
+.netflix-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Netflix风格标题 */
+.netflix-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 16px 0;
+    letter-spacing: -0.02em;
+}
+
+.netflix-subtitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 12px 0;
+}
+
+.netflix-text {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Netflix风格导航 */
+.netflix-nav {
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+/* Netflix风格模态框 */
+.netflix-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--modal-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.netflix-modal-content {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 32px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--border-color);
+}
+
+/* Netflix风格加载动画 */
+.netflix-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-color);
+    border-top: 3px solid var(--netflix-red);
+    border-radius: 50%;
+    animation: netflix-spin 1s linear infinite;
+}
+
+@keyframes netflix-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Netflix风格网格布局 */
+.netflix-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .netflix-title {
+        font-size: 2rem;
+    }
+    
+    .netflix-subtitle {
+        font-size: 1.25rem;
+    }
+    
+    .netflix-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .netflix-modal-content {
+        padding: 24px;
+        margin: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .netflix-title {
+        font-size: 1.75rem;
+    }
+    
+    .netflix-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}
